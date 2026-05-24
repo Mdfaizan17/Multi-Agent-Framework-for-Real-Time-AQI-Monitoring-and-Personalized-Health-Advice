@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AQI Analysis Results</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+
+  <header class="text-white text-center p-3 mb-4 shadow"
+          style="background: linear-gradient(to right, #00796B, #26A69A); border-radius: 0 0 20px 20px;">
+      <h2>🌍 AQI Health Recommendation Agent</h2>
+  </header>
+
+  <div class="container">
+      <div class="card shadow-sm border-0 rounded-4 p-4 text-center bg-light">
+          <h3 class="mb-4 text-success">Current Air Quality Index</h3>
+          <h1 class="display-4 mb-3">
+              <span class="badge {{ badge }}">{{ aqi }}</span>
+          </h1>
+          <h5 class="text-muted mb-4">{{ status }}</h5>
+
+          <table class="table table-striped table-bordered mt-3">
+              <tr><th>AQI</th><td>{{ aqi_data.aqi }}</td></tr>
+              <tr><th>Temperature</th><td>{{ aqi_data.temperature }} °C</td></tr>
+              <tr><th>Humidity</th><td>{{ aqi_data.humidity }}%</td></tr>
+              <tr><th>Wind Speed</th><td>{{ aqi_data.wind_speed }} km/h</td></tr>
+              <tr><th>PM2.5</th><td>{{ aqi_data.pm25 }}</td></tr>
+              <tr><th>PM10</th><td>{{ aqi_data.pm10 }}</td></tr>
+              <tr><th>CO</th><td>{{ aqi_data.co }}</td></tr>
+          </table>
+
+          <div class="alert alert-info mt-4 rounded-pill px-4">
+              💡 {{ recommendation }}
+          </div>
+
+          <a href="/" class="btn btn-outline-success mt-3 rounded-pill px-4">← Back</a>
+      </div>
+  </div>
+
+</body>
+</html>
